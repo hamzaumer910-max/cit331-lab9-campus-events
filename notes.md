@@ -67,3 +67,24 @@ Record the displayed event count after testing each filter in the browser.
 
 4. **Why calculate statistics from all events instead of the filtered list?**  
    The statistics describe the complete event collection and remain consistent while a visitor changes search or filter criteria.
+
+## Task 4: add
+
+1. **Why validate submitted form data on the server?**  
+   Client-side checks can be bypassed, so the server must validate every field before an event is saved.
+
+2. **How does the category whitelist improve validation?**  
+   Strict `in_array()` checking accepts only one of the defined categories and rejects arbitrary submitted values.
+
+3. **How is the event date checked?**  
+   `DateTimeImmutable::createFromFormat('!Y-m-d', ...)` parses the expected format; comparing the formatted value ensures an exact date match, and the date must not be before today.
+
+4. **What does Post-Redirect-Get do after a successful save?**  
+   The server redirects to the events page after saving, so refreshing the destination does not resubmit the POST request.
+
+5. **Why escape submitted values when redisplaying a form?**  
+   Passing values through `e()` treats user input as text in the HTML instead of executable markup, helping prevent cross-site scripting.
+
+DevTools validation/tampering observation: [Record your browser observation here]
+
+XSS test observation: [Record your browser observation here]
