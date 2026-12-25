@@ -16,3 +16,24 @@
 
 5. **What do `explode()`, `implode()`, `array_unique()`, the spread operator, and `sort()` do?**  
    `explode()` splits a string into an array, while `implode()` joins array values into a string. `array_unique()` removes duplicate values, the spread operator copies values into a new array, and `sort()` orders a list by value.
+
+## Task 2: storage
+
+1. **Why store events in a JSON file?**  
+   JSON is a lightweight, human-readable format that PHP can encode and decode without a database.
+
+2. **How does `loadEvents()` handle a missing, empty, or corrupt data file?**  
+   It returns an empty array if the file is missing or empty, and catches JSON decoding errors to return an empty array for invalid JSON.
+
+3. **How does `saveEvents()` help protect the data file?**  
+   It encodes the events as readable JSON and uses `LOCK_EX` while writing to prevent simultaneous writes from interleaving.
+
+4. **How can an event be located and assigned a new ID?**  
+   `findEvent()` searches for an event by ID, and `nextId()` returns one greater than the highest numeric ID currently in the list.
+
+5. **Why deny direct web access to the data folder?**  
+   The `data/.htaccess` rule `Require all denied` prevents visitors from requesting the JSON file directly; the PHP application reads it from the server instead.
+
+Missing file test result: [Record the result here]
+
+Corrupt file test result: [Record the result here]

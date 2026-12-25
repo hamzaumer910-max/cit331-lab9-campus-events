@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "title": "Welcome Week Picnic",
+        "description": "Meet fellow students and enjoy an afternoon on campus.",
+        "date": "2026-10-08",
+        "time": "12:30",
+        "location": "Main Quad",
+        "category": "Community",
+        "poster": null
+    },
+    {
+        "id": 2,
+        "title": "Intro to Robotics",
+        "description": "A hands-on introduction to campus robotics projects.",
+        "date": "2026-11-12",
+        "time": "15:00",
+        "location": "Engineering Lab 2",
+        "category": "Academic",
+        "poster": null
+    },
+    {
+        "id": 3,
+        "title": "Winter Arts Showcase",
+        "description": "Student performances and exhibits celebrating campus creativity.",
+        "date": "2026-12-30",
+        "time": "18:00",
+        "location": "Student Center Auditorium",
+        "category": "Arts",
+        "poster": null
+    },
+    {
+        "id": 4,
+        "title": "Career Planning Workshop",
+        "description": "Get practical advice on resumes, interviews, and internships.",
+        "date": "2027-01-10",
+        "time": "14:00",
+        "location": "Library Seminar Room",
+        "category": "Career",
+        "poster": null
+    },
+    {
+        "id": 5,
+        "title": "Campus Garden Volunteer Day",
+        "description": "Help prepare the student garden for the new semester.",
+        "date": "2027-01-17",
+        "time": "09:00",
+        "location": "Community Garden",
+        "category": "Volunteer",
+        "poster": null
+    },
+    {
+        "id": 6,
+        "title": "Spring Semester Club Fair",
+        "description": "Discover student organizations and meet their members.",
+        "date": "2027-02-05",
+        "time": "11:00",
+        "location": "Campus Green",
+        "category": "Community",
+        "poster": null
+    }
+]
