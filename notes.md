@@ -88,3 +88,31 @@ Record the displayed event count after testing each filter in the browser.
 DevTools validation/tampering observation: [Record your browser observation here]
 
 XSS test observation: [Record your browser observation here]
+
+## Task 5: delete and export
+
+### HTTP status results
+
+Record the observed status after testing each request in the browser or DevTools.
+
+| Request | Expected status | Observed status |
+|---|---:|---|
+| Delete endpoint with GET | 405 Method Not Allowed | [Test manually] |
+| Delete POST with a missing ID | 302 redirect | [Test manually] |
+| Delete POST with an invalid or unknown ID | 302 redirect | [Test manually] |
+| Delete POST with an existing event ID | 302 redirect | [Test manually] |
+| Download CSV with GET | 200 OK | [Test manually] |
+
+### Lab questions
+
+1. **Why must event deletion use POST instead of GET?**  
+   Deleting changes stored data, so it should use a state-changing request rather than a link that can be followed unintentionally.
+
+2. **Why validate the event ID and check that the event exists?**  
+   Integer validation rejects malformed input, and checking for the event before deletion avoids changing the data when the ID is missing or unknown.
+
+3. **Why use `basename()` and `is_file()` before removing a poster?**  
+   `basename()` prevents a submitted filename from selecting a path outside the uploads folder, while `is_file()` ensures only an existing file is unlinked.
+
+4. **Why include a UTF-8 BOM and use `fputcsv()` for the export?**  
+   The BOM helps spreadsheet programs recognize UTF-8 text, and `fputcsv()` correctly quotes and separates values that contain commas or quotes.

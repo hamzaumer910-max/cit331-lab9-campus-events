@@ -153,7 +153,6 @@ require __DIR__ . '/includes/header.php';
                 <th scope="col">Seats</th>
                 <!-- POSTER -->
                 <th scope="col">Poster</th>
-                <!-- DELETE -->
                 <th scope="col">Actions</th>
             </tr>
         </thead>
@@ -179,7 +178,12 @@ require __DIR__ . '/includes/header.php';
                                 No poster
                             <?php endif; ?>
                         </td>
-                        <td></td>
+                        <td>
+                            <form action="delete.php" method="post" onsubmit="return confirm('Delete this event?');">
+                                <input type="hidden" name="id" value="<?= e($event['id'] ?? '') ?>">
+                                <button class="danger" type="submit">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>
