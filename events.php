@@ -151,7 +151,6 @@ require __DIR__ . '/includes/header.php';
                 <th scope="col">Category</th>
                 <th scope="col">Location</th>
                 <th scope="col">Seats</th>
-                <!-- POSTER -->
                 <th scope="col">Poster</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -160,27 +159,27 @@ require __DIR__ . '/includes/header.php';
             <?php if ($filteredEvents === []): ?>
                 <tr><td colspan="8">No events match these filters.</td></tr>
             <?php else: ?>
-                <?php foreach ($filteredEvents as $event): ?>
+                <?php foreach ($filteredEvents as $ev): ?>
                     <tr>
                         <td>
-                            <strong><?= e($event['title'] ?? '') ?></strong>
-                            <br><?= e($event['description'] ?? '') ?>
+                            <strong><?= e($ev['title'] ?? '') ?></strong>
+                            <br><?= e($ev['description'] ?? '') ?>
                         </td>
-                        <td><?= e(isset($event['date']) ? formatDate((string) $event['date']) : '') ?></td>
-                        <td><?= e($event['time'] ?? '') ?></td>
-                        <td><?= e($event['category'] ?? '') ?></td>
-                        <td><?= e($event['location'] ?? '') ?></td>
-                        <td><?= e($event['seats'] ?? 0) ?></td>
+                        <td><?= e(isset($ev['date']) ? formatDate((string) $ev['date']) : '') ?></td>
+                        <td><?= e($ev['time'] ?? '') ?></td>
+                        <td><?= e($ev['category'] ?? '') ?></td>
+                        <td><?= e($ev['location'] ?? '') ?></td>
+                        <td><?= e($ev['seats'] ?? 0) ?></td>
                         <td>
-                            <?php if (!empty($event['poster'])): ?>
-                                <img src="<?= e('uploads/' . basename((string) $event['poster'])) ?>" alt="<?= e(($event['title'] ?? 'Event') . ' poster') ?>" width="80">
+                            <?php if (!empty($ev['poster'])): ?>
+                                <img class="thumb" src="uploads/<?= e(basename((string) $ev["poster"])) ?>" alt="Poster of <?= e($ev["title"]) ?>">
                             <?php else: ?>
                                 No poster
                             <?php endif; ?>
                         </td>
                         <td>
                             <form action="delete.php" method="post" onsubmit="return confirm('Delete this event?');">
-                                <input type="hidden" name="id" value="<?= e($event['id'] ?? '') ?>">
+                                <input type="hidden" name="id" value="<?= e($ev['id'] ?? '') ?>">
                                 <button class="danger" type="submit">Delete</button>
                             </form>
                         </td>

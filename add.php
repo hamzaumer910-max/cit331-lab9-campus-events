@@ -66,26 +66,71 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $errors[] = 'Description must be no more than 300 characters.';
     }
 
-    // UPLOAD-LOGIC
+    $poster = null;
+    $uploadTmpName = null;
+    $uploadExtension = null;
+
+    if (isset($_FILES['poster'])) {
+        $upload = $_FILES['poster'];
+        if (!is_array($upload) || !isset($upload['error']) || !is_int($upload['error'])) {
+            $errors[] = 'The poster upload is invalid.';
+        } elseif ($upload['error'] !== UPLOAD_ERR_NO_FILE) {
+            if ($upload['error'] !== UPLOAD_ERR_OK) {
+                $errors[] = 'The poster could not be uploaded.';
+            } elseif (
+                !isset($upload['size'], $upload['tmp_name'])
+                || !is_int($upload['size'])
+                || !is_string($upload['tmp_name'])
+                || $upload['size'] > 1_000_000
+            ) {
+                $errors[] = 'The poster must be no larger than 1,000,000 bytes.';
+            } else {
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+                $mimeType = $finfo->file($upload['tmp_name']);
+                $extensionByMimeType = [
+                    'image/jpeg' => 'jpg',
+                    'image/png' => 'png',
+                    'image/webp' => 'webp',
+                ];
+
+                if (!is_string($mimeType) || !isset($extensionByMimeType[$mimeType])) {
+                    $errors[] = 'Poster must be a JPEG, PNG, or WebP image.';
+                } elseif (getimagesize($upload['tmp_name']) === false) {
+                    $errors[] = 'The uploaded poster is not a valid image.';
+                } else {
+                    $uploadTmpName = $upload['tmp_name'];
+                    $uploadExtension = $extensionByMimeType[$mimeType];
+                }
+            }
+        }
+    }
 
     if ($errors === []) {
         $events = loadEvents();
 
-        // MOVE-UPLOAD
+        if ($uploadTmpName !== null && $uploadExtension !== null) {
+            $poster = bin2hex(random_bytes(8)) . '.' . $uploadExtension;
+            if (!move_uploaded_file($uploadTmpName, UPLOAD_DIR . $poster)) {
+                $errors[] = 'Unable to save the uploaded poster.';
+                $poster = null;
+            }
+        }
 
-        $events[] = [
-            'id' => nextId($events),
-            'title' => $title,
-            'category' => $category,
-            'date' => $eventDate->format('Y-m-d'),
-            'location' => $place,
-            'seats' => $seats,
-            'email' => $email,
-            'description' => $description,
-            'poster' => null,
-        ];
-        saveEvents($events);
-        redirect('events.php?msg=added');
+        if ($errors === []) {
+            $events[] = [
+                'id' => nextId($events),
+                'title' => $title,
+                'category' => $category,
+                'date' => $eventDate->format('Y-m-d'),
+                'location' => $place,
+                'seats' => $seats,
+                'email' => $email,
+                'description' => $description,
+                'poster' => $poster,
+            ];
+            saveEvents($events);
+            redirect('events.php?msg=added');
+        }
     }
 }
 
@@ -146,7 +191,10 @@ require __DIR__ . '/includes/header.php';
         <textarea id="description" name="description" maxlength="300" rows="5"><?= e($old['description']) ?></textarea>
     </div>
 
-    <!-- UPLOAD-FIELD -->
+    <div class="form-field">
+        <label for="poster">Poster (optional)</label>
+        <input id="poster" name="poster" type="file" accept="image/jpeg, image/png, image/webp">
+    </div>
 
     <button type="submit">Add event</button>
 </form>

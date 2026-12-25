@@ -116,3 +116,30 @@ Record the observed status after testing each request in the browser or DevTools
 
 4. **Why include a UTF-8 BOM and use `fputcsv()` for the export?**  
    The BOM helps spreadsheet programs recognize UTF-8 text, and `fputcsv()` correctly quotes and separates values that contain commas or quotes.
+
+## Task 6: upload
+
+### Upload test results
+
+Test each upload case in the browser and record the result.
+
+| Test case | Expected result | Observed result |
+|---|---|---|
+| Valid JPEG, PNG, or WebP image under 1,000,000 bytes | Image is saved and shown as the event poster | [Test manually] |
+| No poster selected | Event is saved with no poster | [Test manually] |
+| Unsupported file type or non-image file | Validation error; no poster is saved | [Test manually] |
+| Image larger than 1,000,000 bytes | Validation error; no poster is saved | [Test manually] |
+
+### Lab questions
+
+1. **Why check the uploaded file's MIME type on the server?**  
+   The browser's `accept` attribute is only a convenience; server-side MIME detection helps reject files whose actual content is not an allowed image type.
+
+2. **Why also call `getimagesize()`?**  
+   It verifies that the uploaded content can be recognized as an image, adding a second check beyond the MIME type.
+
+3. **Why generate a random filename instead of keeping the original name?**  
+   A random name avoids collisions and prevents untrusted original filenames from influencing the saved path.
+
+4. **Why block script execution and directory listing in `uploads/`?**  
+   The `.htaccess` rules prevent uploaded content from being executed as a server-side script and keep visitors from browsing the uploads directory.
