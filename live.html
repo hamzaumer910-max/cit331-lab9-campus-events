@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Events | Campus Events Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="events.php">Campus Events Manager</a>
+            <nav aria-label="Main navigation">
+                <a href="arrays.php">Arrays</a>
+                <a href="events.php">Events</a>
+                <a href="add.php">Add Event</a>
+                <a class="active" href="live.html" aria-current="page">Live Demo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Live Events</h1>
+        <form id="filters" class="card filter-toolbar">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Talk">Talk</option>
+                <option value="Competition">Competition</option>
+                <option value="Social">Social</option>
+            </select>
+
+            <label for="when">When</label>
+            <select id="when" name="when">
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+                <option value="all">All events</option>
+            </select>
+            <button type="submit">Refresh</button>
+        </form>
+
+        <p id="status" role="status" aria-live="polite"></p>
+        <section id="events" aria-label="Events" aria-live="polite"></section>
+    </main>
+
+    <script>
+        const filterForm = document.querySelector('#filters');
+        const statusMessage = document.querySelector('#status');
+        const eventsContainer = document.querySelector('#events');
+
+        async function loadEvents(event) {
+            if (event) {
+                event.preventDefault();
+            }
+
+            statusMessage.textContent = 'Loading events...';
+            eventsContainer.replaceChildren();
+
+            const query = new URLSearchParams(new FormData(filterForm));
+            try {
+                const response = await fetch(`api/events.php?${query.toString()}`, {
+                    headers: { Accept: 'application/json' }
+                });
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}.`);
+                }
+
+                const result = await response.json();
+                if (!result || !Array.isArray(result.events) || !Number.isInteger(result.count)) {
+                    throw new Error('The server returned an invalid event list.');
+                }
+
+                if (result.events.length === 0) {
+                    statusMessage.textContent = 'No events match these filters.';
+                    return;
+                }
+
+                statusMessage.textContent = `${result.count} event(s) found.`;
+                for (const eventRecord of result.events) {
+                    const card = document.createElement('article');
+                    card.className = 'card';
+
+                    const title = document.createElement('h2');
+                    title.textContent = String(eventRecord.title ?? 'Untitled event');
+                    card.append(title);
+
+                    const details = [
+                        ['Date', eventRecord.date],
+                        ['Time', eventRecord.time],
+                        ['Category', eventRecord.category],
+                        ['Location', eventRecord.location],
+                        ['Seats', eventRecord.seats],
+                        ['Description', eventRecord.description]
+                    ];
+
+                    for (const [label, value] of details) {
+                        if (value === undefined || value === null || value === '') {
+                            continue;
+                        }
+                        const detail = document.createElement('p');
+                        detail.textContent = `${label}: ${String(value)}`;
+                        card.append(detail);
+                    }
+
+                    eventsContainer.append(card);
+                }
+            } catch {
+                statusMessage.textContent = 'Unable to load events. Please try again.';
+            }
+        }
+
+        filterForm.addEventListener('submit', loadEvents);
+        loadEvents();
+    </script>
+</body>
+</html>

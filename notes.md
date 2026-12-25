@@ -143,3 +143,24 @@ Test each upload case in the browser and record the result.
 
 4. **Why block script execution and directory listing in `uploads/`?**  
    The `.htaccess` rules prevent uploaded content from being executed as a server-side script and keep visitors from browsing the uploads directory.
+
+## Task 7: api
+
+1. **What does an API endpoint do in this application?**  
+   The endpoint returns event data as JSON so another page, such as `live.html`, can request and display it without rendering the PHP page.
+
+2. **Why validate API filter values against allowlists?**  
+   Allowlists ensure only supported categories and date ranges are applied, making query behavior predictable and preventing arbitrary values from becoming filters.
+
+3. **How does the live page safely display API data and handle failures?**  
+   It fetches JSON, checks the response, and inserts event values with `textContent` rather than interpreting them as HTML. Network or response errors produce a generic status message.
+
+### Attack table
+
+| Attack | Plain-language explanation | Lab 9 mitigation |
+|---|---|---|
+| XSS (cross-site scripting) | An attacker tries to make a page run injected HTML or JavaScript. | Escape PHP-rendered output with `e()` and use JavaScript `textContent` for API data. |
+| SQL injection | An attacker adds SQL syntax to input to manipulate a database query. | This lab uses JSON storage rather than SQL; if SQL is added, use parameterized queries and validate input. |
+| Path traversal | An attacker submits path components such as `../` to access files outside an intended folder. | Use generated upload filenames and `basename()` when constructing poster paths. |
+| Unvalidated upload | An attacker uploads a script or disguised/non-image file. | Validate upload error, size, MIME type, and image data on the server; block script execution in `uploads/`. |
+| Direct object access / missing auth | A user changes an ID or URL to access or modify another record without permission checks. | Validate IDs and verify records exist; this lab has no authentication, so a real deployment must also enforce authorization. |
