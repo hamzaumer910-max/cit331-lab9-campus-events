@@ -37,3 +37,33 @@
 Missing file test result: [Record the result here]
 
 Corrupt file test result: [Record the result here]
+
+## Task 3: list
+
+### Filter results
+
+Record the displayed event count after testing each filter in the browser.
+
+| Filter | Selection / query | Result count |
+|---|---|---|
+| Upcoming events | `when=upcoming` | [Test in browser] |
+| Past events | `when=past` | [Test in browser] |
+| All events | `when=all` | [Test in browser] |
+| Category | `category=Workshop` | [Test in browser] |
+| Search | `q=robotics` | [Test in browser] |
+| Combined filters | `category=Social`, `when=upcoming` | [Test in browser] |
+| No matching events | `q=no-such-event` | [Test in browser] |
+
+### Lab questions
+
+1. **Why should query-string values be validated against an allowlist?**  
+   Allowlist validation limits filters and messages to known values, preventing unexpected input from affecting application behavior.
+
+2. **How does `array_filter()` apply the selected filters?**  
+   Its callback receives each event and captures the selected category, date range, search text, and today's date with `use`. It returns `true` only when that event matches every active filter.
+
+3. **Why use `usort()` after filtering?**  
+   `usort()` orders the remaining events by their ISO-formatted date strings, so the list is displayed chronologically from earliest to latest.
+
+4. **Why calculate statistics from all events instead of the filtered list?**  
+   The statistics describe the complete event collection and remain consistent while a visitor changes search or filter criteria.
